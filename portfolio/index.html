@@ -813,5 +813,25 @@ body:has(#instantpay-card-section .instantpay-product-stage:hover) .project-curs
 #instantpay-card-section .instantpay-product-cover:focus-visible{outline-color:#1b3b70}
 </style><script id="instantpay-product-preview-dec25">
 (()=>{const card=document.getElementById('instantpay-card-section');if(!card)return;const stage=card.querySelector('.instantpay-product-stage'),cover=card.querySelector('.instantpay-product-cover'),media=card.querySelector('.instantpay-product-preview'),close=card.querySelector('.instantpay-product-close'),hover=matchMedia('(hover:hover) and (pointer:fine)');let pinned=false;function show(){card.classList.add('is-product-preview');cover.setAttribute('aria-expanded','true');media.removeAttribute('aria-hidden');close.hidden=!pinned}function hide(focus){pinned=false;card.classList.remove('is-product-preview');cover.setAttribute('aria-expanded','false');media.setAttribute('aria-hidden','true');close.hidden=true;if(focus)requestAnimationFrame(()=>cover.focus({preventScroll:true}))}stage.addEventListener('pointerenter',e=>{if(hover.matches&&e.pointerType==='mouse'&&!pinned)show()});stage.addEventListener('pointerleave',()=>{if(!pinned)hide(false)});cover.addEventListener('click',()=>{pinned=true;show();close.focus({preventScroll:true})});close.addEventListener('click',e=>{e.stopPropagation();hide(true)});card.addEventListener('keydown',e=>{if(e.key==='Escape'&&card.classList.contains('is-product-preview')){e.preventDefault();hide(true)}});card.addEventListener('focusout',e=>{if(pinned&&!card.contains(e.relatedTarget))hide(false)});if('IntersectionObserver'in window)new IntersectionObserver(entries=>{if(entries[0]&&!entries[0].isIntersecting&&card.classList.contains('is-product-preview'))hide(false)}).observe(stage)})();
-</script></body>
+</script><style id="selected-work-card-polish-dec26">
+/* Unified shell color; artwork and preview media retain their individual treatments. */
+html.project-split body #roameez-showcase article:is(#prix-voicebot-card-section,#roameez-card-section,#project-four-card-section,#web-card-section,#instantpay-card-section,#instantpay-website-card-section){
+  background:#eef0f3!important;
+  border:1px solid #dfe1e5!important;
+  box-shadow:none!important;
+  color:#27252c!important;
+}
+html.project-split body #roameez-showcase article:is(#prix-voicebot-card-section,#roameez-card-section,#project-four-card-section,#web-card-section,#instantpay-card-section,#instantpay-website-card-section):hover{
+  border-color:#dfe1e5!important;box-shadow:none!important;
+}
+html.project-split body #roameez-showcase article:is(#prix-voicebot-card-section,#roameez-card-section,#project-four-card-section,#web-card-section,#instantpay-card-section,#instantpay-website-card-section):hover:not(:focus-visible){outline:none!important}
+html.project-split body #roameez-showcase article:is(#prix-voicebot-card-section,#roameez-card-section,#project-four-card-section,#web-card-section,#instantpay-card-section,#instantpay-website-card-section) .project-match-label{color:#27252c!important}
+html.project-split body #roameez-showcase #instantpay-website-card-section :is(.instantpay-website-type,.project-shipped-chip){color:#756f7c!important}
+/* Scale the complete Prix brand lockup rather than changing its proportions. */
+html.project-split body #prix-voicebot-card-section .prix-light-brand{transform:scale(.82)!important;transform-origin:center}
+html.project-split body #web-card-section .roameez-brand-lockup>span{font-family:"Archivo",Arial,sans-serif!important;font-weight:650!important;letter-spacing:-.025em!important;font-style:normal!important}
+/* A soft blue ground gives the black DK Store illustration more depth. */
+html.project-split body #instantpay-card-section .instantpay-product-cover{background:linear-gradient(145deg,#e9f3fb 0%,#d8e8f6 100%)!important}
+html.project-split body #instantpay-card-section .instantpay-product-cover .instantpay-store-art{mix-blend-mode:multiply!important}
+</style></body>
 </html>
