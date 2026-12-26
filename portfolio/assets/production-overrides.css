@@ -7,3 +7,6 @@
  #postcard-invite .postcard-paper{min-height:430px}
  #postcard-invite .postcard-original{height:390px}
 }
+
+/* Match the Credgenics product-revamp title to the other project cards. */
+#roameez-showcase #project-four-card-section .project-caption-row .project-match-label{font-weight:600!important}
