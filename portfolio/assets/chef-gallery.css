@@ -33,3 +33,15 @@
 @media(prefers-reduced-motion:reduce){#chef-gallery-dialog .chef-photo-card,#chef-gallery-dialog .chef-paper-stack{transition:none}}
 
 #chef-gallery-dialog .chef-gallery-controls [hidden]{display:none!important}
+
+/* A handwritten scrapbook heading and a small note once the stack clears. */
+#chef-gallery-dialog .chef-gallery-header{background:#f4f1e9ee;padding:7px 14px;transform:rotate(-3deg);border-radius:3px}
+#chef-gallery-dialog .chef-gallery-header h2{font:400 clamp(25px,3vw,40px)/1.13 "Sacramento",cursive!important;letter-spacing:normal;color:#263c31;font-synthesis:style}
+#chef-gallery-dialog .chef-gallery-controls.chef-controls-hidden{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;white-space:nowrap!important}
+#chef-gallery-dialog .chef-gallery-controls.chef-controls-hidden button{display:none!important}
+#chef-gallery-dialog .chef-gallery-note{position:absolute;left:50%;top:calc(50% + min(10.5vw,112px));transform:translateX(-50%) rotate(-2deg);margin:0;color:#375341;font:400 clamp(20px,3vw,36px)/1.15 "Sacramento",cursive;white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none;z-index:1}
+#chef-gallery-dialog .chef-gallery-track.is-empty .chef-gallery-note{opacity:1;transition-delay:.35s}
+
+/* Keep the letter size the same while closing the word space. */
+#chef-gallery-dialog .chef-stitch{width:min(86.2vw,1050px)}
+@media(max-width:670px){#chef-gallery-dialog .chef-stitch{width:90vw}}
