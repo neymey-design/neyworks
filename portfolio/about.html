@@ -33,9 +33,49 @@ footer{display:flex;justify-content:space-between;gap:15px;align-items:center;bo
 @media(max-width:650px){header{padding:22px 20px}.wordmark{font-size:25px}.contact{font-size:12px;padding:8px 11px}main{padding:20px 23px 100px}.layout{display:block}.intro{padding:17px 0 32px;margin-bottom:12px}.section{padding:25px 0 29px}.section>h2{margin:0 0 13px}h1{font-size:36px}.toolkit{grid-template-columns:repeat(2,minmax(0,1fr))}.personal-card img{height:144px}.dock a{padding:0 12px;min-height:40px;font-size:13px}footer{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<style id="portfolio-header-match">
+/* Homepage header: same wordmark, spacing, contact pill and responsive breakpoints. */
+:root{--portfolio-header-height:72px;scroll-padding-top:var(--portfolio-header-height)}
+html{scrollbar-gutter:stable}
+.portfolio-site-header{position:sticky;top:0;z-index:900;width:100%;max-width:none;height:var(--portfolio-header-height);margin:0;padding:0;display:block;background:transparent;color:#181818;pointer-events:none;box-sizing:border-box}
+body .portfolio-site-header #ananya-wordmark{position:absolute;top:20px;left:32px;right:auto;display:inline-flex;align-items:center;gap:12px;height:50px;box-sizing:border-box;margin:0;padding:0 16px;white-space:nowrap;overflow:visible;font-family:"Sacramento",cursive!important;font-size:30px!important;font-weight:400!important;font-style:normal;font-synthesis:weight style small-caps;letter-spacing:normal;line-height:1!important;color:#181818!important;text-decoration:none;pointer-events:auto;-webkit-font-smoothing:auto;text-rendering:auto}
+body .portfolio-site-header #ananya-wordmark .wordmark-name{font-family:"Sacramento",cursive!important;font-weight:400!important;font-style:italic;font-synthesis:weight style small-caps;line-height:1!important;letter-spacing:normal;-webkit-font-smoothing:auto;text-rendering:auto}
+body .portfolio-site-header #ananya-wordmark .wordmark-symbol{display:block!important;width:auto!important;height:26px!important;margin:0!important;padding:0!important;object-fit:contain;flex:none}
+.portfolio-header-contact{position:absolute;right:32px;top:30px;margin:0;pointer-events:auto}
+.portfolio-header-contact summary{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:36px;white-space:nowrap;padding:8px 18px;border-radius:999px;border:0;background:#38352f;color:#f3e1c8;font:400 14px/1.4 "Courier New",monospace;letter-spacing:.02em;cursor:pointer;list-style:none;box-shadow:none;-webkit-font-smoothing:auto}
+.portfolio-header-contact summary::-webkit-details-marker{display:none}
+.portfolio-header-contact summary::marker{content:""}
+.portfolio-header-contact summary:hover{background:#38352f;color:#f3e1c8}
+.portfolio-header-contact summary:focus-visible{outline:2px solid #8b7469;outline-offset:3px}
+.portfolio-contact-panel{position:absolute;right:0;top:calc(100% + 12px);width:min(340px,calc(100vw - 40px));box-sizing:border-box;padding:20px;background:#fffdf9;border:1px solid #e8e1d8;border-radius:15px;box-shadow:0 10px 32px #332b201a;font-size:14px;line-height:1.55;color:#38352f}
+.portfolio-contact-panel p{margin:0 0 12px;font-weight:600;color:inherit}
+.portfolio-contact-panel a{display:block;width:fit-content;max-width:100%;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px;margin-top:8px;color:inherit;line-height:1.5}
+@media(min-width:731px){.chapter-nav{top:calc(var(--portfolio-header-height) + 18px)}.case-intro{padding-top:16px}}
+@media(max-width:900px){body .portfolio-site-header #ananya-wordmark{left:20px}}
+@media(max-width:600px){.portfolio-header-contact{top:29px;right:20px}.portfolio-header-contact summary{padding:7px 13px;min-height:34px;font-size:13px}}
+@media(max-width:420px){body .portfolio-site-header #ananya-wordmark{font-size:25px!important;gap:7px;padding:0 8px}.portfolio-header-contact summary{font-size:12px;padding-inline:11px}}
+@media(max-width:340px){body .portfolio-site-header #ananya-wordmark{left:8px;font-size:23px!important;padding-inline:4px}.portfolio-header-contact{right:8px}}
+
+</style>
 </head>
 <body>
-<header><a class="wordmark" href="/" aria-label="Ananya Varshney, home">ananya varshney</a><a class="contact" href="mailto:ananya.uxd@gmail.com">Get in touch</a></header>
+<header class="portfolio-site-header" aria-label="Portfolio header">
+  <a id="ananya-wordmark" href="https://www.neyworks.in/" aria-label="Ananya Varshney — Home"><img class="wordmark-symbol" src="/assets/logo-companion.png" alt="" width="754" height="1213"><span class="wordmark-name">ananya varshney</span></a>
+  <details class="portfolio-header-contact">
+    <summary>Get in touch</summary>
+    <div class="portfolio-contact-panel">
+      <p>Let’s talk</p>
+      <a href="mailto:ananya.uxd@gmail.com">ananya.uxd@gmail.com</a>
+      <a href="https://www.linkedin.com/in/ananya-v-830a67118/" target="_blank" rel="noopener noreferrer">https://www.linkedin.com/in/ananya-v-830a67118/</a>
+    </div>
+  </details>
+</header>
+<script>
+(()=>{const contact=document.querySelector('.portfolio-header-contact');if(!contact)return;
+document.addEventListener('pointerdown',event=>{if(contact.open&&!contact.contains(event.target))contact.open=false});
+document.addEventListener('keydown',event=>{if(contact.open&&event.key==='Escape'){contact.open=false;contact.querySelector('summary').focus()}});
+})();
+</script>
 <main id="main">
 <section class="layout intro" aria-labelledby="intro-title"><div class="intro-copy"><div class="profile"><img class="portrait" src="/assets/tv-photo-3.jpg" alt="Ananya Varshney" width="66" height="66"><div><span class="profile-name">Ananya Varshney</span><span class="profile-role">Product designer · Noida, India</span></div></div>
 <h1 id="intro-title">Making complex products feel a little simpler.</h1>
