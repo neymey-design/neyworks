@@ -14,7 +14,7 @@ const stitchGeometry = {"w":1068,"h":194,"paths":["M102.0,14.5L120.0,14.5L121.0,
  const close=document.createElement('button');close.className='chef-gallery-close';close.type='button';close.setAttribute('aria-label','Close cooking photo gallery');close.textContent='×';dialog.append(close);
  const reset=document.createElement('button');reset.hidden=true;controls.append(reset);
  const title=dialog.querySelector('.chef-gallery-header h2');title.textContent='hobby chef me';
- const note=document.createElement('p');note.className='chef-gallery-note';note.textContent='a little flour, a lot of love.';track.append(note);
+ track.append(title.closest('.chef-gallery-header'));
  controls.classList.add('chef-controls-hidden');status.setAttribute('role','status');status.setAttribute('aria-live','polite');prev.setAttribute('aria-label','Return last photo to the stack');next.setAttribute('aria-label','Toss next photo');
  let stack=[],tossed=[],positions=new Map(),slots=[],touchX=null,wasOpen=false;
  const pick=(min,max)=>min+Math.random()*(max-min);
